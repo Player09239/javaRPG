@@ -3,13 +3,12 @@ package chaos.rpg.UI;
 import java.util.Scanner;
 
 import chaos.rpg.Entities.BaseEntityClasses.Player;
-import chaos.rpg.Utilities.Color;
 import chaos.rpg.Utilities.Data;
 import chaos.rpg.Utilities.Terminal;
 import chaos.rpg.Utilities.Weight;
 
 public class Loading {
-    public static void menu(Scanner input) {
+    public void menu(Scanner input) {
         Terminal.clear();
 
         Player plr = new Player("", 100, 5, 0);

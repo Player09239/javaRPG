@@ -3,14 +3,12 @@ package chaos.rpg.UI;
 import java.util.Scanner;
 
 import chaos.rpg.Entities.BaseEntityClasses.Player;
-import chaos.rpg.Utilities.Color;
 import chaos.rpg.Utilities.Data;
 import chaos.rpg.Utilities.Terminal;
 import chaos.rpg.Utilities.Weight;
-import chaos.rpg.UI.*;
 
 public class Menu {
-    public static void menu(Player plr, Scanner input) {
+    public void menu(Player plr, Scanner input) {
         Terminal.clear();
 
         IO.println("|=========================================================================================================================================|");
@@ -28,8 +26,10 @@ public class Menu {
         IO.println("      View your character's statistics");
 
         IO.println(" ");
-        IO.println(" ");
-        IO.println(" ");
+
+        IO.println("   " + Weight.bold("(2) Battle"));
+        IO.println("      Fight unknown entities cross different nodes");
+
         IO.println(" ");
         IO.println(" ");
         IO.println(" ");
@@ -62,6 +62,9 @@ public class Menu {
             }
             case 1 -> {
                 new Statistics().menu(input, plr);
+            }
+            case 2 -> {
+                new Battle().menu(input, plr);
             }
             default -> {
                 menu(plr, input);

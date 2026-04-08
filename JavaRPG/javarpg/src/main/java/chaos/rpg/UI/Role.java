@@ -3,12 +3,14 @@ package chaos.rpg.UI;
 import java.util.Scanner;
 
 import chaos.rpg.Entities.BaseEntityClasses.Player;
-import chaos.rpg.Entities.PlayerRoles.*;
+import chaos.rpg.Entities.PlayerRoles.Assassin;
+import chaos.rpg.Entities.PlayerRoles.Tank;
+import chaos.rpg.Entities.PlayerRoles.Warrior;
 import chaos.rpg.Utilities.Terminal;
 import chaos.rpg.Utilities.Weight;
 
 public class Role {
-    public static void menu(Player plr, Scanner input) {
+    public void menu(Player plr, Scanner input) {
         Terminal.clear();
 
         IO.println("|=========================================================================================================================================|");

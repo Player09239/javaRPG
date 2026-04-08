@@ -1,36 +1,64 @@
 package chaos.rpg.Entities.BaseEntityClasses;
 
 public class Enemy {
-    protected static String name;
-    protected static int maxHealth;
-    protected static int health;
-    protected static int attack;
+    protected String name;
+    protected int maxHealth;
+    protected int health;
+    protected int attack;
+    protected int level;
 
     public Enemy(
         String name,
         int maxHealth,
-        int attack
+        int attack,
+        int level
     ) {
         this.name = name;
         this.maxHealth = maxHealth;
         this.health = maxHealth;
         this.attack = attack;
+        this.level = level;
     }
 
     // Getters
-    public static String getName() {return name;}
-    public static int getMaxHealth() {return maxHealth;}
-    public static int getHealth() {return health;}
-    public static int getAttack() {return attack;}
+    public String getName() {return name;}
+    public int getMaxHealth() {return maxHealth;}
+    public int getHealth() {return health;}
+    public int getAttack() {return attack;}
+    public int getLevel() {return level;}
 
     // Setters
-    public static void setName(String newName) {name = newName;}
-    public static void setMaxHealth(int newMaxHealth) {maxHealth = newMaxHealth;}
-    public static void setHealth(int newHealth) {health = newHealth;}
-    public static void setAttack(int newAttack) {attack = newAttack;}
+    public void setName(String newName) {name = newName;}
+    public void setMaxHealth(int newMaxHealth) {maxHealth = newMaxHealth;}
+    public void setHealth(int newHealth) {health = newHealth;}
+    public void setAttack(int newAttack) {attack = newAttack;}
+    public void setLevel(int newLevel) {level = newLevel;}
 
     // Modifiers
-    public static void modifyMaxHealth(int amt) {maxHealth += amt;}
-    public static void modifyHealth(int amt) {maxHealth += amt;}
-    public static void modifyAttack(int amt) {attack += amt;}
+    public void modifyMaxHealth(int amt) {maxHealth += amt;}
+    public void modifyHealth(int amt) {maxHealth += amt;}
+    public void modifyAttack(int amt) {attack += amt;}
+    public void modifyLevel(int amt) {level += amt;}
+
+    // Scale Stats
+    public void scale() {
+        maxHealth = (int)(75 * (1 + ((level - 1) * .1)));
+        attack = (int)(6 * (1 + ((level - 1) * .1)));
+        health = maxHealth;
+    }
+
+    // Status Effects
+    protected boolean isPoisoned = false;
+
+    public void executeTurn() {
+        if (isPoisoned) {
+            this.modifyHealth((int)(this.getMaxHealth() / .01));
+        }
+    }
+
+    // Getters for SE
+    public boolean getIsPoisoned() {return isPoisoned;}
+
+    // Setters for SE
+    public boolean setIsPoisoned() {return isPoisoned;}
 }

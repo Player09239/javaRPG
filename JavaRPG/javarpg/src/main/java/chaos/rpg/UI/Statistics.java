@@ -8,7 +8,7 @@ import chaos.rpg.Utilities.Terminal;
 import chaos.rpg.Utilities.Weight;
 
 public class Statistics {
-    public static void menu(Scanner input, Player plr) {
+    public void menu(Scanner input, Player plr) {
         Terminal.clear();
 
         IO.println("|=========================================================================================================================================|");

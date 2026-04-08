@@ -2,8 +2,9 @@ package chaos.rpg;
 
 import java.util.Scanner;
 
-import chaos.rpg.UI.*;
-import chaos.rpg.Utilities.*;
+import chaos.rpg.UI.Loading;
+import chaos.rpg.Utilities.Terminal;
+import chaos.rpg.Utilities.Weight;
 
 public class Game {
     public static void start() {

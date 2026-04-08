@@ -2,7 +2,7 @@ package chaos.rpg.Utilities;
 
 public class Bar {
     public static String coloredBar(int current, int max) {
-        double pct = current / max;
+        double pct = (current / max) * 100;
 
         if (pct >= 100) return Color.green("100% [██████████████████████████████████████████████████]");
         if (pct >= 98)  return Color.green("98%  [█████████████████████████████████████████████████ ]");
@@ -68,7 +68,7 @@ public class Bar {
     }
 
     public static String barify(int current, int max) {
-        double pct = current / max;
+        double pct = (current / max) * 100;
 
         if (pct >= 100) return "100% [██████████████████████████████████████████████████]";
         if (pct >= 98)  return "98%  [█████████████████████████████████████████████████ ]";
