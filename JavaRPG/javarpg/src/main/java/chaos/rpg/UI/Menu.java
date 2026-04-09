@@ -31,8 +31,10 @@ public class Menu {
         IO.println("      Fight unknown entities cross different nodes");
 
         IO.println(" ");
-        IO.println(" ");
-        IO.println(" ");
+
+        IO.println("   " + Weight.bold("(3) Inventory"));
+        IO.println("      Take a look at what you got");
+
         IO.println(" ");
         IO.println(" ");
         IO.println(" ");
@@ -65,6 +67,9 @@ public class Menu {
             }
             case 2 -> {
                 new Battle().menu(input, plr);
+            }
+            case 3 -> {
+                new Inventory().menu(input, plr);
             }
             default -> {
                 menu(plr, input);

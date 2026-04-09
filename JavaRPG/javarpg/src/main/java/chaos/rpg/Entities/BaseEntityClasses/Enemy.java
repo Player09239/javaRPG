@@ -36,14 +36,14 @@ public class Enemy {
 
     // Modifiers
     public void modifyMaxHealth(int amt) {maxHealth += amt;}
-    public void modifyHealth(int amt) {maxHealth += amt;}
+    public void modifyHealth(int amt) {health += amt;}
     public void modifyAttack(int amt) {attack += amt;}
     public void modifyLevel(int amt) {level += amt;}
 
     // Scale Stats
     public void scale() {
-        maxHealth = (int)(75 * (1 + ((level - 1) * .1)));
-        attack = (int)(6 * (1 + ((level - 1) * .1)));
+        maxHealth = (int)(maxHealth * (1 + ((level - 1) * .1)));
+        attack = (int)(attack * (1 + ((level - 1) * .1)));
         health = maxHealth;
     }
 

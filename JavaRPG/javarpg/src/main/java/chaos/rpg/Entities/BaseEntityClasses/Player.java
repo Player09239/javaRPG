@@ -1,6 +1,12 @@
 package chaos.rpg.Entities.BaseEntityClasses;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import chaos.rpg.Items.BaseItemClasses.Item;
+import chaos.rpg.Utilities.ItemCreate;
 import dev.mccue.json.Json;
+import dev.mccue.json.JsonArray;
 import dev.mccue.json.JsonDecoder;
 
 public class Player {
@@ -12,6 +18,7 @@ public class Player {
     protected int level = 1;
     protected int xp = 0;
     protected String role;
+    protected List<Item> inventory = new ArrayList<>();
 
     public Player(
         String name,
@@ -36,6 +43,7 @@ public class Player {
     public int getLevel() {return level;}
     public int getXp() {return xp;}
     public String getRole() {return role;}
+    public List<Item> getInventory() {return inventory;}
 
     // Setters
     public void setCoins(int newCoins) {coins = newCoins;}
@@ -65,6 +73,17 @@ public class Player {
         xp = JsonDecoder.field(json, "xp", JsonDecoder.int_());
         name = JsonDecoder.field(json, "name", JsonDecoder.string());
         role = JsonDecoder.field(json, "role", JsonDecoder.string());
+
+        JsonArray invArr = JsonDecoder.field(json, "inventory", JsonDecoder::array);
+
+        for (Json v : invArr) {
+            addItemToInventory(
+                ItemCreate.create(
+                    JsonDecoder.field(v, "itemName", JsonDecoder::string),
+                    JsonDecoder.field(v, "amount", JsonDecoder::int_)
+                )
+            );
+        }       
     }
 
     // Scale Stats
@@ -84,4 +103,38 @@ public class Player {
 
     // Setters for SE
     public boolean setIsPoisoned() {return isPoisoned;}
+
+    // Inventory Manager
+
+    // Add Item
+    public void addItemToInventory(Item item) {
+        boolean added = false;
+
+        for (Item v : inventory) {
+            if (v.getName() == null ? item.getName() == null : v.getName().equals(item.getName())) {
+                v.modifyAmount(item.getAmount());
+                added = true;
+                break;
+            }
+        }
+
+        if (!added) {
+            inventory.add(item);
+        }
+    }
+
+    // Remove Item
+    public void removeItemFromInventory(Item item) {
+        for (Item v : inventory) {
+            if (v.getName() == null ? item.getName() == null : v.getName().equals(item.getName())) {
+                v.modifyAmount(-1 * item.getAmount());
+                
+                if (v.getAmount() <= 0) {
+                    v = null;
+                }
+
+                break;
+            }
+        }
+    }
 }
