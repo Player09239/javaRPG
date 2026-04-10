@@ -1,18 +1,21 @@
 package chaos.rpg.UI;
 
+import java.util.List;
 import java.util.Scanner;
 
 import chaos.rpg.Entities.BaseEntityClasses.Enemy;
 import chaos.rpg.Entities.BaseEntityClasses.Player;
-import chaos.rpg.Entities.EnemyClasses.Entity;
-import chaos.rpg.Items.Items.Screw;
+import chaos.rpg.Entities.EnemyClasses.RustyRobot;
+import chaos.rpg.Items.BaseItemClasses.Item;
 import chaos.rpg.Utilities.Bar;
+import chaos.rpg.Utilities.Color;
 import chaos.rpg.Utilities.Terminal;
 import chaos.rpg.Utilities.Weight;
 
 public class Battle {
     public void menu(Scanner input, Player plr) {
         Terminal.clear();
+        plr.scale();
 
         IO.println("|=========================================================================================================================================|");
         IO.println("|               " + Weight.bold("MOB SELECTION") + "                                                                                                             |");
@@ -61,7 +64,7 @@ public class Battle {
                 new Menu().menu(plr, input);
             }
             case 1 -> {
-                enemy = new Entity(0);
+                enemy = new RustyRobot(0);
                 levelSelector(input, plr, enemy);
             }
             default -> {
@@ -203,8 +206,6 @@ public class Battle {
             IO.println("|=========================================================================================================================================|");
 
             IO.println(" ");
-            IO.println(" ");
-            IO.println(" ");
 
             IO.println("   " + Weight.bold("Level 1 " + plr.getName() + " (YOU)"));
             IO.println("     " + Bar.coloredBar(plr.getHealth(), plr.getMaxHealth()));
@@ -223,6 +224,9 @@ public class Battle {
             IO.println("   Log");
             IO.println("      " + plrAction);
             IO.println("      " + enemyAction);
+            
+            IO.println(" ");
+            IO.println(" ");
             IO.println(" ");
             IO.println(" ");
             IO.println(" ");
@@ -256,22 +260,18 @@ public class Battle {
         } else if (enemy.getHealth() <= 0) {
             enemy.setHealth(0);
 
-            plr.addItemToInventory(new Screw(1));
+            List<Item> loot = enemy.getDrops();
+            int items = 0;
+            int coinsDrop = enemy.getCoinsDrop();
+            int xpDrop = enemy.getXpDrop();
 
             IO.println("|=========================================================================================================================================|");
             IO.println("|               " + Weight.bold("BATTLE") + "                                                                                                                     |");
             IO.println("|=========================================================================================================================================|");
 
-            IO.println("""
-       __      ___      _                   
-       \\ \\    / (_)    | |                  
-        \\ \\  / / _  ___| |_ ___  _ __ _   _ 
-         \\ \\/ / | |/ __| __/ _ \\| '__| | | |
-          \\  /  | | (__| || (_) | |  | |_| |
-           \\/   |_|\\___|\\__\\___/|_|   \\__, |
-                                       __/ |
-                                      |___/ 
-            """);
+            IO.println("   " + Color.whitebg("VICTORY"));
+
+            IO.println(" ");
 
             IO.println("   " + Weight.bold("Level 1 " + plr.getName() + " (YOU)"));
             IO.println("     " + Bar.coloredBar(plr.getHealth(), plr.getMaxHealth()));
@@ -292,11 +292,20 @@ public class Battle {
             IO.println("      " + enemy.getName() + " dies");
 
             IO.println(" ");
-            IO.println(" ");
-            IO.println(" ");
-            IO.println(" ");
-            IO.println(" ");
-            IO.println(" ");
+            IO.println("   " + Weight.bold("Rewards"));
+            IO.println("      " + Weight.bold("Common") + "Coin - x" + coinsDrop);
+            plr.modifyCoins(coinsDrop);
+            IO.println("      " + Weight.bold("Common") + "XP - x" + xpDrop);
+            plr.modifyXp(xpDrop);
+            for (Item v : loot) {
+                plr.addItemToInventory(v);
+                IO.println("      " + Weight.bold(v.getRarity()) + " " + v.getName() + " - x" + v.getAmount());
+                items++;
+            }
+
+            for (int i = 0; i < 7 - items; i++) {
+                IO.println(" ");
+            }
 
             IO.println("|=========================================================================================================================================|");
             IO.println("|               " + Weight.bold("(1) Menu") + "                                                                                                                  |");
@@ -319,16 +328,9 @@ public class Battle {
             IO.println("|               " + Weight.bold("BATTLE") + "                                                                                                                     |");
             IO.println("|=========================================================================================================================================|");
 
-            IO.println("""
-        _____        __           _   
-       |  __ \\      / _|         | |  
-       | |  | | ___| |_ ___  __ _| |_ 
-       | |  | |/ _ \\  _/ _ \\/ _` | __|
-       | |__| |  __/ ||  __/ (_| | |_ 
-       |_____/ \\___|_| \\___|\\__,_|\\__|
-                                
-                                
-            """);
+            IO.println("   " + Color.whitebg("DEFEAT"));
+
+            IO.println(" ");
 
             IO.println("   " + Weight.bold("Level 1 " + plr.getName() + " (YOU)"));
             IO.println("     " + Bar.coloredBar(plr.getHealth(), plr.getMaxHealth()));
@@ -349,6 +351,13 @@ public class Battle {
             IO.println("      " + enemyAction);
             IO.println("      " + plr.getName() + " dies");
 
+            IO.println(" ");
+            IO.println(" ");
+            IO.println(" ");
+            IO.println(" ");
+            IO.println(" ");
+            IO.println(" ");
+            IO.println(" ");
             IO.println(" ");
             IO.println(" ");
             IO.println(" ");

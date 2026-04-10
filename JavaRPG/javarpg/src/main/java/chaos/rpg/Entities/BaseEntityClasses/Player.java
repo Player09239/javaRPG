@@ -54,6 +54,7 @@ public class Player {
     public void setLevel(int newLevel) {level = newLevel;}
     public void setXp(int newXp) {xp = newXp;}
     public void setRole(String newRole) {role = newRole;}
+    public void setInventory(List<Item> newInventory) {inventory = newInventory;}
 
     // Modifiers
     public void modifyCoins(int amt) {coins += amt;}
@@ -62,6 +63,44 @@ public class Player {
     public void modifyAttack(int amt) {attack += amt;}
     public void modifyLevel(int amt) {level += amt;}
     public void modifyXp(int amt) {xp += amt;}
+
+    // Inventory Manager
+
+    // Add Item
+    public void addItemToInventory(Item item) {
+        boolean added = false;
+
+        for (Item v : inventory) {
+            if (v.getName().equals(item.getName())) {
+                v.modifyAmount(item.getAmount());
+                added = true;
+                break;
+            }
+        }
+
+        if (!added) {
+            inventory.add(item);
+        }
+    }
+
+    // Remove Item
+    public void removeItemFromInventory(Item item) {
+        for (Item v : inventory) {
+            if (v.getName().equals(item.getName())) {
+                v.modifyAmount(-1 * item.getAmount());
+                
+                if (v.getAmount() <= 0) {
+                    for (int i = 0; i < inventory.size(); i++) {
+                        if (inventory.get(i).getName().equals(v.getName())) {
+                            inventory.remove(i);
+                        }
+                    }
+                }
+
+                break;
+            }
+        }
+    }
 
     // Load Data
     public void loadPlayer(Json json) {
@@ -74,9 +113,11 @@ public class Player {
         name = JsonDecoder.field(json, "name", JsonDecoder.string());
         role = JsonDecoder.field(json, "role", JsonDecoder.string());
 
-        JsonArray invArr = JsonDecoder.field(json, "inventory", JsonDecoder::array);
+        JsonArray invArr = JsonDecoder.field(json, "inventory", JsonDecoder.array());
 
         for (Json v : invArr) {
+            IO.println(v);
+            IO.println(JsonDecoder.field(v, "itemName", JsonDecoder::string));
             addItemToInventory(
                 ItemCreate.create(
                     JsonDecoder.field(v, "itemName", JsonDecoder::string),
@@ -103,38 +144,4 @@ public class Player {
 
     // Setters for SE
     public boolean setIsPoisoned() {return isPoisoned;}
-
-    // Inventory Manager
-
-    // Add Item
-    public void addItemToInventory(Item item) {
-        boolean added = false;
-
-        for (Item v : inventory) {
-            if (v.getName() == null ? item.getName() == null : v.getName().equals(item.getName())) {
-                v.modifyAmount(item.getAmount());
-                added = true;
-                break;
-            }
-        }
-
-        if (!added) {
-            inventory.add(item);
-        }
-    }
-
-    // Remove Item
-    public void removeItemFromInventory(Item item) {
-        for (Item v : inventory) {
-            if (v.getName() == null ? item.getName() == null : v.getName().equals(item.getName())) {
-                v.modifyAmount(-1 * item.getAmount());
-                
-                if (v.getAmount() <= 0) {
-                    v = null;
-                }
-
-                break;
-            }
-        }
-    }
 }

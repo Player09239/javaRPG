@@ -1,5 +1,10 @@
 package chaos.rpg.Entities.BaseEntityClasses;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import chaos.rpg.Items.BaseItemClasses.Item;
+
 public class Enemy {
     protected String name;
     protected int maxHealth;
@@ -61,4 +66,9 @@ public class Enemy {
 
     // Setters for SE
     public boolean setIsPoisoned() {return isPoisoned;}
+
+    // Override later
+    public List<Item> getDrops() {return new ArrayList<>();}
+    public int getXpDrop() {return 0;}
+    public int getCoinsDrop() {return 0;}
 }

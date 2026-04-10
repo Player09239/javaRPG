@@ -59,7 +59,7 @@ public class Data {
             Json out = Json.read(reader);
             plr.loadPlayer(out);
             
-            Player newPlr;
+            Player newPlr = null;
 
             switch (plr.getRole()) {
                 case "Warrior" -> {
@@ -70,6 +70,7 @@ public class Data {
                         plr.getCoins()
                     );
                     newPlr.setRole("Warrior");
+                    newPlr.setInventory(plr.getInventory());
 
                     newPlr.scale();
                     new Menu().menu(newPlr, input);
@@ -82,6 +83,7 @@ public class Data {
                         plr.getCoins()
                     );
                     newPlr.setRole("Tank");
+                    newPlr.setInventory(plr.getInventory());
 
                     newPlr.scale();
                     new Menu().menu(newPlr, input);
@@ -94,6 +96,7 @@ public class Data {
                         plr.getCoins()
                     );
                     newPlr.setRole("Assassin");
+                    newPlr.setInventory(plr.getInventory());
 
                     newPlr.scale();
                     new Menu().menu(newPlr, input);
