@@ -66,7 +66,7 @@ public class Menu {
                 new Statistics().menu(input, plr);
             }
             case 2 -> {
-                new Battle().menu(input, plr);
+
             }
             case 3 -> {
                 new Inventory().menu(input, plr);

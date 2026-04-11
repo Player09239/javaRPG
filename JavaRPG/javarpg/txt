@@ -1,0 +1,112 @@
+// Scrap
+
+    public void menu(Scanner input, Player plr) {
+        Terminal.clear();
+        plr.scale();
+
+        IO.println("|=========================================================================================================================================|");
+        IO.println("|               " + Weight.bold("MOB SELECTION") + "                                                                                                             |");
+        IO.println("|=========================================================================================================================================|");
+
+        IO.println(" ");
+
+        IO.println("   " + Weight.bold("Node I"));
+        IO.println("      " + Weight.bold("(1) Rusty Robot"));
+        IO.println("         Health : 60k HP     Attack : 1 ATK");
+
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+
+        IO.println("|=========================================================================================================================================|");
+        IO.println("|               " + Weight.bold("(0) Menu") + "                                                                                                                  |");
+        IO.println("|=========================================================================================================================================|");
+
+        int choice = input.nextInt();
+        Enemy enemy;
+
+        switch (choice) {
+            case 0 -> {
+                new Menu().menu(plr, input);
+            }
+            case 1 -> {
+                enemy = new RustyRobot(0);
+                levelSelector(input, plr, enemy);
+            }
+            default -> {
+                menu(input, plr);
+            }
+        }
+    }
+
+    private void levelSelector(Scanner input, Player plr, Enemy enemy) {
+        Terminal.clear();
+
+        IO.println("|=========================================================================================================================================|");
+        IO.println("|               " + Weight.bold("LEVEL") + "                                                                                                                     |");
+        IO.println("|=========================================================================================================================================|");
+
+        IO.println(" ");
+        IO.println("   Please enter a level for " + Weight.bold(enemy.getName()) + ". Mininum level is 1.");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+        IO.println(" ");
+
+        IO.println("|=========================================================================================================================================|");
+        IO.println("|                                                                                                                                         |");
+        IO.println("|=========================================================================================================================================|");
+
+        int lv = input.nextInt();
+
+        if (lv < 1) {
+            levelSelector(input, plr, enemy);
+        } else if (lv >= 1) {
+            enemy.setLevel(lv);
+            enemy.scale();
+            battle(input, plr, enemy);
+        }
+    }

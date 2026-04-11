@@ -9,7 +9,7 @@ import chaos.rpg.Items.Items.Screw;
 
 public class TankBot extends Enemy {
     public TankBot(int level) {
-        super("Tank Bot", 93, 4, level);
+        super("Tank Bot", 160, 2, level);
     }
 
     @Override
